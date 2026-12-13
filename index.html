@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تدرّب مع مهدي | من الفكرة إلى موقعك ومتجرك الأول — أكاديمية الابتكار الرقمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-hover: #18233c;
+      --bg-elevated: #1e293b;
+      --border-color: #293548;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.35);
+      --sky: #0284c7;
+      --sky-hover: #0369a1;
+      --purple: #7c3aed;
+      --purple-hover: #6d28d9;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --rose: #e11d48;
+      --code-bg: #070b14;
+      --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html.light {
+      --bg-main: #f4f6fa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-elevated: #eef2f7;
+      --border-color: #dbe3ee;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.1);
+      --gold-border: rgba(217, 119, 6, 0.35);
+      --code-bg: #0f172a;
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 5rem;
+    }
+
+    h1, h2, h3, h4, .font-title {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* Top Sticky Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+    }
+    html.light .topbar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .brand-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .brand-text span.brand-tagline {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 800;
+      margin-top: 0.12rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-sos {
+      background: rgba(225, 29, 72, 0.14);
+      border-color: rgba(225, 29, 72, 0.45);
+      color: #fb7185;
+    }
+    html.light .btn-sos {
+      color: #be123c;
+    }
+
+    /* Trainee Progress Dashboard Banner */
+    .dashboard-hero {
+      margin-top: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trainee-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 550px) {
+      .trainee-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .progress-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-percent {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-main);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.45rem;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.05rem;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-primary);
+    }
+
+    .stat-pill span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Color Legend Bar */
+    .legend-bar {
+      margin-top: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .legend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      color: #fff;
+    }
+    .badge-terminal { background: var(--sky); }
+    .badge-prompt { background: var(--purple); }
+    .badge-code { background: var(--emerald); }
+
+    /* Station Tabs */
+    .stations-nav {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding: 1.1rem 0 0.5rem;
+      scrollbar-width: thin;
+    }
+
+    .station-tab {
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      text-align: right;
+      min-width: 175px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .station-tab:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .station-tab.active {
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .station-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .station-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .station-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .station-tab-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Station Header Card */
+    .station-banner {
+      margin-top: 1rem;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .station-banner-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .station-banner-grid { grid-template-columns: 1fr; }
+    }
+
+    .analogy-box {
+      background: var(--bg-card);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .analogy-box h4 {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .analogy-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tasks Grid */
+    .tasks-list {
+      margin-top: 1.15rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .task-card.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(to left, rgba(16, 185, 129, 0.05), var(--bg-card));
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .task-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+    }
+
+    .task-checkbox {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--text-muted);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .task-checkbox:checked {
+      background: #10b981;
+      border-color: #10b981;
+    }
+
+    .task-checkbox:checked::before {
+      content: "✓";
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .task-id {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 0.1rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .task-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .task-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .task-desc {
+      margin-top: 0.45rem;
+      margin-right: 2.35rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .command-box {
+      margin-top: 0.85rem;
+      margin-right: 2.35rem;
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .task-desc, .command-box {
+        margin-right: 0;
+      }
+    }
+
+    .command-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .command-type-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .copy-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.12);
+      transform: scale(1.02);
+    }
+
+    .copy-terminal { background: var(--sky); }
+    .copy-prompt { background: var(--purple); }
+    .copy-code { background: var(--emerald); }
+
+    .command-content {
+      padding: 0.85rem 1rem;
+      color: #f1f5f9;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+    }
+
+    .command-content.ltr-code {
+      direction: ltr;
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .command-content.rtl-prompt {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* Micro-Quiz Section */
+    .quiz-section {
+      margin-top: 1.75rem;
+      background: var(--bg-card);
+      border: 2px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 1.4rem;
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .quiz-question-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .quiz-q-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .quiz-option {
+      text-align: right;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--gold);
+    }
+
+    .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #10b981;
+      font-weight: 800;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: #f43f5e;
+      color: #fb7185;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+    html.light .quiz-feedback.ok { color: #047857; }
+
+    .quiz-feedback.err {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+    }
+
+    /* Interactive Tools Panels (Modals / Expandable Sections) */
+    .tools-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+
+    .tool-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .arch-node {
+      flex: 1 1 110px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .arch-node.active-step {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .arch-node strong {
+      display: block;
+      font-size: 0.82rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .arch-node span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .agent-rules-preview {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem;
+      max-height: 290px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      border: 1px solid #1e293b;
+      margin-top: 0.75rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.4rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: #10b981;
+      color: #fff;
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff !important;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(18, 140, 126, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(18, 140, 126, 0.52);
+    }
+    @media (max-width: 600px) {
+      .wa-float {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.65rem 0.95rem;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            تدرّب مع مهدي
+            <span class="brand-pill">أكاديمية الابتكار وبناء المنصات الرقمية</span>
+          </h1>
+          <span class="brand-tagline">من الفكرة إلى موقعك ومتجرك الأول • مسار الـ 6 محطات (49 مهمة تطبيقية)</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn" onclick="scrollToSection('archLab')">🧠 مختبر الفهم المعماري</button>
+        <button class="btn" onclick="scrollToSection('agentRulesSection')">🛡️ ملف AGENT_RULES.md</button>
+        <button class="btn btn-sos" onclick="openSosModal()">🚨 طوارئ الأخطاء</button>
+        <button class="btn btn-gold" onclick="exportProgressReport()">📊 تصدير تقرير الإنجاز</button>
+        <a class="btn btn-whatsapp" href="https://wa.me/966506653101?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AF%D8%B1%D9%91%D8%A8%20%D9%85%D8%B9%20%D9%85%D9%87%D8%AF%D9%8A" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.084 4.92 9.926 9.926 0 0 0 12.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.146.108-1.849-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.834 2.035.907 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.301.306-.129.601.172.294.762 1.258 1.637 2.038 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg> تواصل واتساب</a>
+        <button class="btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ الوضع النهاري</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Trainee Progress & Personalization Hero -->
+    <section class="dashboard-hero">
+      <div>
+        <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 0.55rem;">
+          🚀 تدرّب مع مهدي • من الفكرة إلى موقعك ومتجرك الأول
+        </div>
+        <h2 style="font-size: 1.32rem; font-weight: 900;">أهلاً بك في أكاديمية «تدرّب مع مهدي» لبناء المواقع والمتاجر الرقمية 👋</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.3rem;">
+          سواء كنت تبني <strong>موقعك التعريفي، منصتك الخدمية، أو متجرك الإلكتروني الأول</strong>، لا تحتاج إلى حفظ الأكواد؛ أنت هنا <strong>قائد المشروع</strong> والوكيل الذكي هو فريقك البرمجي. اكتب اسمك واسم مشروعك لتتخصص جميع الأوامر تلقائياً:
+        </p>
+
+        <div class="trainee-inputs">
+          <div class="input-group">
+            <label for="traineeName">👤 اسم المتدرب:</label>
+            <input type="text" id="traineeName" placeholder="مثال: أحمد محمد" oninput="saveProfile()" />
+          </div>
+          <div class="input-group">
+            <label for="projectSlug">🚀 اسم مجلد المشروع (بالإنجليزية بدون مسافات):</label>
+            <input type="text" id="projectSlug" value="my_smart_platform" placeholder="my_smart_platform" oninput="saveProfile()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <div>
+            <strong style="font-size: 0.95rem;">عداد الإنجاز التفاعلي</strong>
+            <div style="font-size: 0.78rem; color: var(--text-muted);" id="rankBadge">المستوى: مستكشف البداية 🌱</div>
+          </div>
+          <div class="progress-percent" id="overallPercent">0%</div>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="overallProgressBar"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <strong id="tasksCompletedStat">0 / 49</strong>
+            <span>مهمة منجزة</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="quizzesPassedStat">0 / 6</strong>
+            <span>اختبار محطة</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="stationsDoneStat">0 / 6</strong>
+            <span>محطة مكتملة</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-whatsapp" style="width: 100%; justify-content: center; margin-top: 0.75rem; font-size: 0.84rem;" onclick="sendProgressToWhatsApp()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.084 4.92 9.926 9.926 0 0 0 12.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.146.108-1.849-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.834 2.035.907 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.301.306-.129.601.172.294.762 1.258 1.637 2.038 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg> أرسل نسبة إنجازي للمدرب عبر واتساب
+        </button>
+      </div>
+    </section>
+
+    <!-- Color-Coded Copy Buttons Legend -->
+    <section class="legend-bar">
+      <div style="font-weight: 800; font-size: 0.88rem;">🎨 دليل أزرار النسخ الملونة:</div>
+      <div class="legend-items">
+        <span class="legend-badge badge-terminal">🔵 أزرق: أمر طرفية (Terminal)</span>
+        <span class="legend-badge badge-prompt">🟣 بنفسجي: توجيه للوكيل الذكي (AI Prompt)</span>
+        <span class="legend-badge badge-code">🟢 أخضر: كود / إعدادات / قواعد</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="btn" style="font-size: 0.78rem; padding: 0.35rem 0.7rem;" onclick="resetAllProgress()">↺ تصفير التقدم</button>
+      </div>
+    </section>
+
+    <!-- 6 Stations Tabs -->
+    <nav class="stations-nav" id="stationsTabs"></nav>
+
+    <!-- Active Station Content -->
+    <section id="stationContent"></section>
+
+    <!-- Interactive Tools: Architecture Lab & AGENT_RULES.md -->
+    <section class="tools-grid">
+      <!-- Architecture Lab -->
+      <div class="tool-panel" id="archLab">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 900;">🧠 مختبر الفهم المعماري (كيف يعمل Django؟)</h3>
+          <span class="task-id">محاكي بصري مبسط</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.35rem;">
+          تخيل موقعك كـ <strong>مطعم راقٍ</strong>: الزائر يطلب من القائمة، النادل ينقل الطلب، المطبخ يجهّز البيانات من المخزن، ثم يعود الطبق جاهزاً! جرّب المحاكاة:
+        </p>
+
+        <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <select id="archScenario" style="flex: 1; margin-top: 0;">
+            <option value="home">سيناريو 1: زائر يفتح الصفحة الرئيسية للموقع</option>
+            <option value="admin">سيناريو 2: مشرف يضيف خبراً أو منتجاً جديداً من لوحة التحكم</option>
+            <option value="cloud">سيناريو 3: مستخدم يرفع صورة وتُحفظ في السحابة (Cloudinary)</option>
+          </select>
+          <button class="btn btn-gold" onclick="runArchSimulation()">▶ تشغيل المحاكاة</button>
+        </div>
+
+        <div class="arch-flow" id="archFlowNodes">
+          <div class="arch-node" data-step="0">
+            <strong>1. المتصفح</strong>
+            <span>الزائر يطلب الرابط</span>
+          </div>
+          <div class="arch-node" data-step="1">
+            <strong>2. urls.py</strong>
+            <span>موظف الاستقبال</span>
+          </div>
+          <div class="arch-node" data-step="2">
+            <strong>3. views.py</strong>
+            <span>المدير التنفيذي</span>
+          </div>
+          <div class="arch-node" data-step="3">
+            <strong>4. models.py</strong>
+            <span>مخزن البيانات</span>
+          </div>
+          <div class="arch-node" data-step="4">
+            <strong>5. templates</strong>
+            <span>مصمم العرض</span>
+          </div>
+        </div>
+
+        <div id="archStepExplanation" style="background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.85rem; font-size: 0.88rem; color: var(--text-primary);">
+          اضغط على <strong>"▶ تشغيل المحاكاة"</strong> لترى رحلة الطلب خطوة بخطوة بلغة مبسطة.
+        </div>
+      </div>
+
+      <!-- AGENT_RULES.md Ready Box -->
+      <div class="tool-panel" id="agentRulesSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 900;">🛡️ دستور حوكمة الوكيل الذكي (AGENT_RULES.md)</h3>
+          <div style="display: flex; gap: 0.45rem;">
+            <button class="copy-btn copy-code" onclick="copyAgentRules()">🟢 نسخ القواعد</button>
+            <button class="btn btn-gold" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="downloadAgentRules()">⬇️ تحميل الملف</button>
+          </div>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">
+          ضع هذا الملف في المجلد الرئيسي لمشروعك؛ فهو يمنع الوكيل الذكي من حذف ملفاتك أو كسر التصميم أو العبث بالإعدادات الحساسة:
+        </p>
+        <pre class="agent-rules-preview font-mono" id="agentRulesContent"></pre>
+      </div>
+    </section>
+
+
+    <!-- Academy Footer -->
+    <footer style="margin-top: 2.5rem; padding: 1.35rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <div>
+        <div style="font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1rem; color: var(--text-primary);">
+          تدرّب مع مهدي <span style="color: var(--gold);">| من الفكرة إلى موقعك ومتجرك الأول</span>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem;">
+          أكاديمية الابتكار وبناء المنصات والمتاجر الرقمية — مسار الـ 6 محطات التطبيقي لغير المتخصصين تقنياً
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+        <a href="https://wa.me/966506653101?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AF%D8%B1%D9%91%D8%A8%20%D9%85%D8%B9%20%D9%85%D9%87%D8%AF%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="font-size: 0.82rem; padding: 0.42rem 0.9rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.084 4.92 9.926 9.926 0 0 0 12.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.146.108-1.849-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.834 2.035.907 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.301.306-.129.601.172.294.762 1.258 1.637 2.038 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg> واتساب مباشر: <span dir="ltr">+966 50 665 3101</span>
+        </a>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border); padding: 0.42rem 0.85rem; border-radius: 10px;">
+          إعداد وتقديم: أ. مهدي مباركي
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SOS Error Modal -->
+  <div class="modal-backdrop" id="sosModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h3 style="font-size: 1.2rem; font-weight: 900; color: #fb7185;">🚨 زر الطوارئ لتشخيص الأخطاء بدون تخريب الكود</h3>
+        <button class="btn" onclick="closeSosModal()">✕ إغلاق</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-secondary);">
+        ظهرت لك رسالة خطأ حمراء أو توقفت الصفحة؟ لا تقلق! اختر نوع المشكلة والصق رسالة الخطأ، وسنجهّز لك أمراً جراحياً للوكيل الذكي يحل المشكلة دون المساس ببقية مشروعك:
+      </p>
+
+      <div style="margin-top: 0.85rem;">
+        <label style="font-size: 0.82rem; font-weight: 700;">1. أين ظهرت المشكلة؟</label>
+        <select id="sosCategory" onchange="updateSosPrompt()">
+          <option value="terminal">خطأ في شاشة الأوامر (Terminal / Python / Django)</option>
+          <option value="ui">الوكيل الذكي غيّر التصميم أو أخفى زراً مهماً</option>
+          <option value="db">مشكلة في قاعدة البيانات أو لوحة التحكم (Migrations / Admin)</option>
+          <option value="deploy">مشكلة أثناء النشر على GitHub أو Render</option>
+        </select>
+      </div>
+
+      <div style="margin-top: 0.75rem;">
+        <label style="font-size: 0.82rem; font-weight: 700;">2. الصق رسالة الخطأ هنا (اختياري):</label>
+        <textarea id="sosErrorText" rows="3" placeholder="الصق النص الأحمر أو وصف المشكلة هنا..." oninput="updateSosPrompt()"></textarea>
+      </div>
+
+      <div class="command-box" style="margin-right: 0; margin-top: 0.9rem;">
+        <div class="command-header" style="flex-wrap: wrap; gap: 0.4rem;">
+          <span class="command-type-label">🟣 برومبت الإنقاذ الجراحي الجاهز</span>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <button class="copy-btn copy-prompt" onclick="copySosPrompt()">نسخ أمر الإنقاذ</button>
+            <button type="button" class="copy-btn" style="background: #128c7e;" onclick="sendSosToWhatsApp()"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.084 4.92 9.926 9.926 0 0 0 12.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.146.108-1.849-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.834 2.035.907 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.301.306-.129.601.172.294.762 1.258 1.637 2.038 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg> استشارة أ. مهدي</button>
+          </div>
+        </div>
+        <div class="command-content rtl-prompt" id="sosGeneratedPrompt"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a class="wa-float" href="https://wa.me/966506653101?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AF%D8%B1%D9%91%D8%A8%20%D9%85%D8%B9%20%D9%85%D9%87%D8%AF%D9%8A" target="_blank" rel="noopener noreferrer" title="تواصل مع أ. مهدي عبر واتساب">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.93 9.93 0 0 0 19.084 4.92 9.926 9.926 0 0 0 12.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.979 1.409-.506.076-1.146.108-1.849-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.834 2.035.907 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.301.306-.129.601.172.294.762 1.258 1.637 2.038 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.638-.074.172-.196.736-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg>
+    <span>تواصل مع مهدي</span>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">تم النسخ بنجاح! ✓</div>
+
+  <script>
+    // ==========================================
+    // 1. AGENT_RULES.md CONTENT
+    // ==========================================
+    const AGENT_RULES_TEXT = `# AGENT_RULES.md — دستور حوكمة الوكيل الذكي وحماية المشروع
+# ضع هذا الملف في الجذر الرئيسي للمشروع (Root Directory)
+
+## 1. القاعدة الذهبية (عدم الهدم أو إعادة البناء العشوائي)
+- يُمنع منعاً باتاً حذف أي ملف قائم أو إعادة كتابة المشروع من الصفر دون طلب صريح ومكتوب من صاحب المشروع.
+- عند تعديل أي ملف، نفّذ تعديلات جراحية دقيقة (Surgical Edits) وحافظ على جميع الوظائف والتنسيقات السابقة سليمة.
+
+## 2. حماية الملفات الحساسة والإعدادات
+- لا تقم أبداً بطباعة أو كشف مفاتيح API أو كلمات المرور أو محتوى ملف (.env) في الكود العام.
+- لا تعدّل إعدادات قواعد البيانات أو ملفات (migrations) إلا بعد شرح الخطوة وتأكيدها.
+
+## 3. التواصل بلغة مبسطة للمتدرب غير المتخصص
+- اشرح دائماً ماذا ستفعل ولماذا في 3 أسطر مبسطة قبل تعديل أي كود.
+- تجنب المصطلحات المعقدة دون توضيح عملي، واذكر اسم الملف الذي تم تعديله بوضوح.
+
+## 4. الحفاظ على الهوية البصرية والتجاوب (RTL & Responsive)
+- التزم باتجاه اللغة العربية (dir="rtl") والخطوط المعتمدة.
+- تأكد أن أي واجهة جديدة تعمل بسلاسة على الجوال والشاشات الكبيرة معاً.
+
+## 5. خطوة واحدة في كل مرة (Incremental Delivery)
+- لا تدمج 5 مهام كبيرة في رد واحد؛ أنجز المهمة المطلوبة فقط، اختبرها، ثم انتظر التأكيد للانتقال للخطوة التالية.`;
+
+    // ==========================================
+    // 2. CURRICULUM DATA: 6 STATIONS (49 TASKS) + MICRO-QUIZZES
+    // ==========================================
+    const STATIONS = [
+      {
+        id: 0,
+        badge: "المحطة 0",
+        title: "التجهيز وفهم الخريطة",
+        subtitle: "تجهيز ورشة العمل الرقمية وفهم الصورة الكبيرة قبل كتابة أي حرف",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 0:",
+        analogyText: "قبل أن تبني منزلاً، أنت لا تبدأ بصب الأسمنت فوراً؛ بل تجهّز أرض المشروع، وتُحضر صندوق الأدوات (VS Code و Python و Git)، وتقرأ المخطط الهندسي المبسّط. هذه المحطة تضمن أن أدواتك جاهزة ولن تواجهك مفاجآت تقنية.",
+        tasks: [
+          {
+            id: "0.1",
+            time: "5 دقائق",
+            title: "تثبيت محرر الأكواد الذكي (VS Code أو Cursor)",
+            desc: "هذا هو مكتبك الرئيسي الذي ستدير منه مشروعك وتتحدث فيه مع الوكيل الذكي. ثبّته وافتحه على جهازك.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 توجيه ترحيبي للوكيل الذكي داخل المحرر",
+            cmd: "مرحباً! أنا صاحب المشروع ولست متخصصاً في البرمجة. أريدك أن تعمل معي كمساعد تقني يشرح كل خطوة بلغة عربية مبسطة وواضحة قبل تنفيذها."
+          },
+          {
+            id: "0.2",
+            time: "4 دقائق",
+            title: "التحقق من تثبيت لغة Python على جهازك",
+            desc: "بايثون هي المحرك الخفي الذي سيشغّل نظامك لاحقاً. افتح الطرفية (Terminal) وتأكد من وجودها.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 أمر الطرفية للتحقق من بايثون",
+            cmd: "python --version"
+          },
+          {
+            id: "0.3",
+            time: "4 دقائق",
+            title: "التحقق من تثبيت أداة Git لحفظ النسخ الاحتياطية",
+            desc: "أداة Git تشبه 'آلة الزمن' لمشروعك؛ تحفظ كل نسخة ناجحة لتتمكن من الرجوع إليها لو حدث أي خطأ.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 أمر الطرفية للتحقق من Git",
+            cmd: "git --version"
+          },
+          {
+            id: "0.4",
+            time: "3 دقائق",
+            title: "إنشاء مجلد المشروع الرئيسي والدخول إليه",
+            desc: "ننشئ الآن مجلداً نظيفاً يحمل اسم مشروعك ليكون هو البيت الرسمي لكل الملفات.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء مجلد المشروع {{PROJECT}}",
+            cmd: "mkdir {{PROJECT}} && cd {{PROJECT}}"
+          },
+          {
+            id: "0.5",
+            time: "4 دقائق",
+            title: "إنشاء ملف دستور الوكيل الذكي AGENT_RULES.md",
+            desc: "أول ملف نضعه في مشروعك هو 'عقد العمل' مع الذكاء الاصطناعي ليحمي مشروعك من التعديلات العشوائية.",
+            cmdType: "code",
+            cmdLabel: "🟢 قاعدة تفعيل الحوكمة في المحرر",
+            cmd: "تأكد من حفظ ملف AGENT_RULES.md في مجلد {{PROJECT}}، ثم أرسل للوكيل: 'اقرأ ملف AGENT_RULES.md والتزم بجميع بنوده في كل خطوة قادمة.'"
+          },
+          {
+            id: "0.6",
+            time: "3 دقائق",
+            title: "تهيئة مستودع Git المحلي (نقطة البداية الآمنة)",
+            desc: "نفعّل نظام التتبع داخل مجلد مشروعك ليراقب كل تغيير ويحفظه بأمان.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تفعيل Git داخل مجلد المشروع",
+            cmd: "git init"
+          },
+          {
+            id: "0.7",
+            time: "5 دقائق",
+            title: "كتابة بطاقة تعريف فكرة مشروعك للوكيل الذكي",
+            desc: "عرّف الوكيل الذكي بفكرة موقعك أو منصتك والجمهور المستهدف حتى يفهم رؤيتك بدقة من البداية.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت تعريف رؤية المشروع",
+            cmd: "مشروعي يحمل اسم ({{PROJECT}}). الفكرة الأساسية للموقع هي: [اكتب فكرتك في سطرين]. أريد منك اقتراح هيكل الصفحات الرئيسية بأسلوب مبسط قبل البدء في البناء."
+          }
+        ],
+        quiz: [
+          {
+            q: "ما الفائدة الأساسية من وضع ملف AGENT_RULES.md في بداية المشروع؟",
+            options: [
+              "تسريع سرعة الإنترنت في الجهاز",
+              "منع الوكيل الذكي من حذف الملفات أو كسر التصميم وإلزامه بالشرح المبسط",
+              "نشر الموقع على جوجل تلقائياً"
+            ],
+            answer: 1,
+            explanation: "ممتاز! ملف AGENT_RULES.md يعمل كدستور يحكم عمل الوكيل الذكي ويحمي مشروعك من التعديلات العشوائية."
+          },
+          {
+            q: "بماذا نشبّه أداة Git في رحلة بناء مشروعك؟",
+            options: [
+              "آلة زمن وصندوق أسود يحفظ نسخ مشروعك للرجوع إليها عند الحاجة",
+              "برنامج لتعديل الصور والفيديو",
+              "شركة استضافة مدفوعة"
+            ],
+            answer: 0,
+            explanation: "صحيح! Git يحفظ تاريخ كل تعديل ناجح في مشروعك لتعود إليه بضغطة زر متى شئت."
+          },
+          {
+            q: "ما دورك الأساسي كمتدرب غير متخصص تقنياً في هذه الأكاديمية؟",
+            options: [
+              "حفظ جميع أوامر البرمجة عن ظهر قلب",
+              "قيادة المشروع وتوجيه الوكيل الذكي بالمتطلبات الواضحة وفحص النتائج",
+              "كتابة آلاف الأسطر البرمجية يدوياً"
+            ],
+            answer: 1,
+            explanation: "رائع! أنت قائد المنتج ومهندس الفكرة، والوكيل الذكي ينفّذ التفاصيل التقنية تحت إشرافك."
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: "المحطة 1",
+        title: "بناء الواجهة الأمامية (Frontend)",
+        subtitle: "تصميم واجهة موقعك الجذابة وتجربة المستخدم بمساعدة الوكيل الذكي",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 1:",
+        analogyText: "الواجهة الأمامية (Frontend) هي واجهة المتجر الزجاجية والديكور الداخلي والألوان واللافتات التي يراها الزبون بعينه ويتفاعل معها. في هذه المحطة سنبني الواجهة الكاملة ليرى الزائر مشروعك حياً أمام عينيه.",
+        tasks: [
+          {
+            id: "1.1",
+            time: "6 دقائق",
+            title: "توليد الهيكل الأولي للصفحة الرئيسية (index.html)",
+            desc: "اطلب من الوكيل الذكي بناء الصفحة الرئيسية بتصميم عربي متجاوب وخطوط حديثة وألوان متناسقة.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت بناء الصفحة الرئيسية الجذابة",
+            cmd: "التزاماً بملف AGENT_RULES.md، أنشئ ملف index.html احترافي لمشروع ({{PROJECT}}) باللغة العربية (dir='rtl')، يتضمن شريط تنقل علوي، قسماً ترحيبياً جذاباً (Hero Section)، وقسماً للمزايا، بتصميم عصري متجاوب مع الجوال."
+          },
+          {
+            id: "1.2",
+            time: "4 دقائق",
+            title: "توحيد الهوية البصرية والخطوط العربية (Cairo & Tajawal)",
+            desc: "اجعل مظهر موقعك فخماً ومريحاً للعين عبر توحيد الخطوط ولوحة الألوان في كافة الأقسام.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت ضبط الخطوط ولوحة الألوان",
+            cmd: "حسّن الهوية البصرية في index.html باستخدام خط Cairo للعناوين وخط Tajawal للنصوص، مع لوحة ألوان متناسقة وتباين مريح للقراءة دون حذف أي محتوى قائم."
+          },
+          {
+            id: "1.3",
+            time: "5 دقائق",
+            title: "إضافة قسم الخدمات أو المنتجات ببطاقات تفاعلية",
+            desc: "اعرض محتوى مشروعك الأساسي في بطاقات أنيقة تتحرك بنعومة عند مرور المؤشر.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت إضافة بطاقات العرض",
+            cmd: "أضف قسماً يعرض 6 بطاقات رئيسية لمشروع ({{PROJECT}}) في شبكة متجاوبة (Grid) مع أيقونات واضحة وأزرار تفاعلية لكل بطاقة."
+          },
+          {
+            id: "1.4",
+            time: "5 دقائق",
+            title: "بناء نموذج تواصل أو تسجيل طلب تفاعلي",
+            desc: "أضف نموذجاً يستقبل بيانات الزوار (الاسم، الجوال، الطلب) مع رسالة تأكيد فورية.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت إضافة نموذج التفاعل",
+            cmd: "أضف قسم 'تواصل معنا / اطلب الخدمة' يحتوي على نموذج مبسط (الاسم، رقم الجوال، التفاصيل) مع رسالة تأكيد جميلة تظهر للمستخدم عند الإرسال."
+          },
+          {
+            id: "1.5",
+            time: "4 دقائق",
+            title: "إضافة زر التبديل بين الوضع الليلي والنهاري",
+            desc: "امنح زوار موقعك حرية الاختيار بين المظهر الليلي والنهاري بلمسة احترافية.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت إضافة الوضع الليلي والنهاري",
+            cmd: "أضف زراً في الشريط العلوي للتبديل السلس بين الوضع الليلي (Dark Mode) والوضع النهاري (Light Mode) مع حفظ اختيار الزائر في المتصفح."
+          },
+          {
+            id: "1.6",
+            time: "4 دقائق",
+            title: "إضافة تذييل الصفحة (Footer) وروابط التواصل",
+            desc: "اختم الصفحة بتذييل منظم يحمل حقوق المشروع وروابط الوصول السريع.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت تصميم التذييل",
+            cmd: "أضف تذييلاً احترافياً (Footer) في أسفل الصفحة يتضمن نبذة مختصرة عن ({{PROJECT}})، روابط الأقسام، وحقوق النشر."
+          },
+          {
+            id: "1.7",
+            time: "5 دقائق",
+            title: "معاينة الواجهة على شاشة الجوال والحاسوب",
+            desc: "افتح الملف في المتصفح واضغط F12 ثم أيقونة الجوال للتأكد من عدم وجود أي تداخل في النصوص.",
+            cmdType: "code",
+            cmdLabel: "🟢 قائمة فحص الجودة البصرية",
+            cmd: "افحص: 1) وضوح الخطوط العربية 2) عمل قائمة الجوال 3) عدم خروج أي عنصر خارج الشاشة أفقياً."
+          },
+          {
+            id: "1.8",
+            time: "4 دقائق",
+            title: "إصلاح أي ملاحظة تصميمية بأمر جراحي",
+            desc: "إذا لاحظت أي عنصر يحتاج تعديلاً، اطلب تعديله تحديداً دون إعادة بناء الصفحة.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت التعديل الجراحي للواجهة",
+            cmd: "عدّل فقط [اذكر العنصر المراد تعديله] في index.html ليصبح [اذكر الشكل المطلوب]، وحافظ على باقي الصفحة كما هي تماماً."
+          },
+          {
+            id: "1.9",
+            time: "3 دقائق",
+            title: "حفظ نقطة إنجاز الواجهة الأمامية في Git",
+            desc: "سجّل هذا الإنجاز الرائع في سجل Git المحلي لحماية واجهتك.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 حفظ نسخة الواجهة في Git",
+            cmd: "git add . && git commit -m \"feat: complete frontend UI for {{PROJECT}}\""
+          }
+        ],
+        quiz: [
+          {
+            q: "ماذا تمثل الواجهة الأمامية (Frontend) في تشبيه المتجر؟",
+            options: [
+              "المستودع الخلفي للبضائع",
+              "واجهة المتجر الزجاجية والديكور والأزرار التي يراها الزائر ويتفاعل معها",
+              "شركة الكهرباء التي تغذي المبنى"
+            ],
+            answer: 1,
+            explanation: "أحسنت! الواجهة الأمامية هي كل ما يراه المستخدم ويتفاعل معه مباشرة على الشاشة."
+          },
+          {
+            q: "ما فائدة إضافة الخاصية dir='rtl' في وسوم HTML العربية؟",
+            options: [
+              "تلوين الخلفية باللون الأزرق",
+              "ضبط اتجاه الصفحة والقوائم والنصوص من اليمين إلى اليسار بشكل طبيعي",
+              "حذف الصور تلقائياً"
+            ],
+            answer: 1,
+            explanation: "دقيق! الخاصية dir='rtl' تضمن محاذاة القوائم والجداول والنصوص العربية من اليمين لليسار."
+          },
+          {
+            q: "عندما تريد تعديل لون زر واحد في الصفحة، ما الأسلوب الأفضل مع الوكيل الذكي؟",
+            options: [
+              "الطلب منه إعادة كتابة الملف كاملاً من الصفر",
+              "الطلب منه تعديل هذا الزر فقط مع الحفاظ على باقي الصفحة كما هي",
+              "حذف الملف والبدء بمشروع جديد"
+            ],
+            answer: 1,
+            explanation: "ممتاز! التعديل الجراحي يحمي بقية أجزاء الصفحة التي تعمل بنجاح."
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "المحطة 2",
+        title: "النشر الأولي على الإنترنت",
+        subtitle: "رفع مشروعك على GitHub وإطلاق رابط مباشر حي خلال دقائق",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 2:",
+        analogyText: "حتى الآن، موقعك موجود على جهازك الشخصي فقط (كأنك صممت مجلة رائعة داخل غرفتك). في هذه المحطة سنرفعها على منصة GitHub (الخزنة السحابية للمبرمجين) ونفعّل لها رابطاً عاماً لتشاركه مع أصدقائك ومدربك فوراً!",
+        tasks: [
+          {
+            id: "2.1",
+            time: "5 دقائق",
+            title: "إنشاء حساب مجاني على منصة GitHub",
+            desc: "توجه إلى github.com وأنشئ حسابك الشخصي؛ سيكون هذا ملفك المهني وخزنتك السحابية.",
+            cmdType: "code",
+            cmdLabel: "🟢 رابط التسجيل المباشر",
+            cmd: "افتح المتصفح وانتقل إلى: https://github.com ثم اضغط Sign up وأكمل التفعيل بالبريد الإلكتروني."
+          },
+          {
+            id: "2.2",
+            time: "4 دقائق",
+            title: "إنشاء مستودع سحابي جديد (Repository) باسم مشروعك",
+            desc: "أنشئ مستودعاً جديداً (New Repository) واجعله Public حتى نتمكن من نشر النسخة الأولية مجاناً.",
+            cmdType: "code",
+            cmdLabel: "🟢 اسم المستودع المقترح",
+            cmd: "اسم المستودع: {{PROJECT}} | النوع: Public | لا تُضف ملف README إذا كان مجلدك المحلي جاهزاً."
+          },
+          {
+            id: "2.3",
+            time: "4 دقائق",
+            title: "تسمية الفرع الرئيسي (main) وتجهيزه للرفع",
+            desc: "نوحد اسم المسار الرئيسي للمشروع ليتوافق مع معايير GitHub الحديثة.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 ضبط اسم الفرع الرئيسي",
+            cmd: "git branch -M main"
+          },
+          {
+            id: "2.4",
+            time: "4 دقائق",
+            title: "ربط مجلد جهازك بالمستودع السحابي على GitHub",
+            desc: "نعرّف جهازك بعنوان الخزنة السحابية التي أنشأتها للتو (استبدل USERNAME باسم حسابك).",
+            cmdType: "terminal",
+            cmdLabel: "🔵 ربط المستودع البعيد",
+            cmd: "git remote add origin https://github.com/USERNAME/{{PROJECT}}.git"
+          },
+          {
+            id: "2.5",
+            time: "4 دقائق",
+            title: "دفع الملفات إلى السحابة لأول مرة (Git Push)",
+            desc: "ارفع ملفات مشروعك إلى GitHub وسترى ملفاتك تظهر في حسابك السحابي فوراً.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 رفع المشروع إلى GitHub",
+            cmd: "git push -u origin main"
+          },
+          {
+            id: "2.6",
+            time: "5 دقائق",
+            title: "تفعيل خدمة GitHub Pages للحصول على رابط حي",
+            desc: "من إعدادات المستودع (Settings > Pages) اختر فرع main واضغط Save ليمنحك رابطاً مباشراً لموقعك.",
+            cmdType: "code",
+            cmdLabel: "🟢 مسار التفعيل داخل GitHub",
+            cmd: "Settings -> Pages -> Source: Deploy from a branch -> Branch: main / (root) -> Save"
+          },
+          {
+            id: "2.7",
+            time: "3 دقائق",
+            title: "اختبار الرابط المباشر ومشاركته من جوالك",
+            desc: "انتظر دقيقة واحدة ثم افتح الرابط (https://USERNAME.github.io/{{PROJECT}}) من جوالك واحتفل بأول نشر حي!",
+            cmdType: "code",
+            cmdLabel: "🟢 صيغة رابط موقعك الأول",
+            cmd: "https://USERNAME.github.io/{{PROJECT}}/"
+          }
+        ],
+        quiz: [
+          {
+            q: "ما الفرق بين Git على جهازك و GitHub على الإنترنت؟",
+            options: [
+              "لا يوجد فرق بينهما",
+              "Git أداة تتبع النسخ على جهازك، و GitHub هي المنصة السحابية التي تحفظ المستودع وتشاركه",
+              "GitHub برنامج لتصميم الشعارات فقط"
+            ],
+            answer: 1,
+            explanation: "رائع! Git يعمل محلياً على حاسوبك، بينما GitHub يحفظ نسخ مشروعك في السحابة."
+          },
+          {
+            q: "أي أمر يُستخدم لرفع التعديلات المحفوظة من جهازك إلى GitHub؟",
+            options: [
+              "git push",
+              "git delete",
+              "python test"
+            ],
+            answer: 0,
+            explanation: "ممتاز! الأمر git push يدفع التحديثات من جهازك إلى المستودع السحابي."
+          },
+          {
+            q: "ما الهدف من نشر النسخة الأولية عبر GitHub Pages في المحطة 2؟",
+            options: [
+              "إنهاء المشروع تماماً وعدم تطويره",
+              "رؤية الموقع على رابط حي مبكراً واختباره على الجوال قبل إضافة الأنظمة الخلفية",
+              "شراء اسم نطاق مكلف"
+            ],
+            answer: 1,
+            explanation: "صحيح 100%! النشر المبكر يمنحك ثقة عالية ويكشف أي ملاحظات في التصميم مبكراً."
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: "المحطة 3",
+        title: "تأسيس بيئة Django ولوحة التحكم",
+        subtitle: "تحويل الموقع الثابت إلى نظام ديناميكي بقاعدة بيانات ولوحة إدارة متكاملة",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 3:",
+        analogyText: "في المحطتين السابقتين بنينا واجهة متجر جميلة، لكن تعديل أي نص أو إضافة منتج يتطلب فتح الكود! إطار العمل Django هو 'المحرك الذكي والمطبخ المركزي'، ويمنحك جاهزاً 'لوحة تحكم المدير (Django Admin)' لتضيف وتعدّل البيانات بسهولة كأنك تستخدم لوحة تحكم تطبيق!",
+        tasks: [
+          {
+            id: "3.1",
+            time: "4 دقائق",
+            title: "إنشاء البيئة الافتراضية المعزولة (Virtual Environment)",
+            desc: "ننشئ غرفة عمل معزولة لمكتبات مشروعك حتى لا تتضارب مع أي مشاريع أخرى على جهازك.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء وتفعيل البيئة الافتراضية (Windows)",
+            cmd: "python -m venv venv && venv\\Scripts\\activate"
+          },
+          {
+            id: "3.2",
+            time: "5 دقائق",
+            title: "تثبيت إطار العمل Django داخل البيئة",
+            desc: "نثبّت حزمة Django الرسمية التي ستتولى إدارة الروابط وقواعد البيانات ولوحة التحكم.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تثبيت Django",
+            cmd: "pip install django"
+          },
+          {
+            id: "3.3",
+            time: "4 دقائق",
+            title: "إنشاء نواة مشروع Django",
+            desc: "نولّد الهيكل الأساسي للمشروع البرمجي في المجلد الحالي.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء مشروع Django باسم core",
+            cmd: "django-admin startproject core ."
+          },
+          {
+            id: "3.4",
+            time: "4 دقائق",
+            title: "إنشاء التطبيق الرئيسي للمشروع (startapp main)",
+            desc: "في Django، نضع ميزات موقعنا داخل تطبيق منظم نسميه main.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء تطبيق main",
+            cmd: "python manage.py startapp main"
+          },
+          {
+            id: "3.5",
+            time: "5 دقائق",
+            title: "تسجيل التطبيق وربط مجلد القوالب (Templates)",
+            desc: "اطلب من الوكيل الذكي تسجيل تطبيق main في settings.py وتجهيز عرض صفحتك index.html عبر Django.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت ربط التطبيق والواجهة بـ Django",
+            cmd: "التزاماً بملف AGENT_RULES.md، سجّل تطبيق 'main' في INSTALLED_APPS داخل core/settings.py، واضبط اللغة العربية (ar) والمنطقة الزمنية (Asia/Riyadh)، واربط الصفحة الرئيسية لتعرض index.html عبر مجلد templates."
+          },
+          {
+            id: "3.6",
+            time: "5 دقائق",
+            title: "تصميم جداول قاعدة البيانات (Models) بلغة مبسطة",
+            desc: "حدّد للوكيل الذكي البيانات التي تريد إدارتها من لوحة التحكم (مثل: الخدمات، الطلبات، المقالات).",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت بناء جداول البيانات في models.py",
+            cmd: "أنشئ في main/models.py نموذجاً باسم ServiceItem (العنوان، الوصف المختصر، السعر أو التصنيف، تاريخ الإضافة، حالة التفعيل) ونموذجاً باسم ContactRequest لاستقبال طلبات الزوار، مع أسماء عربية واضحة في verbose_name."
+          },
+          {
+            id: "3.7",
+            time: "4 دقائق",
+            title: "ترحيل وبناء جداول قاعدة البيانات (Migrations)",
+            desc: "نحول التصميم البرمجي إلى جداول حقيقية داخل قاعدة البيانات بأمرين بسيطين.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تنفيذ الترحيل وبناء قاعدة البيانات",
+            cmd: "python manage.py makemigrations && python manage.py migrate"
+          },
+          {
+            id: "3.8",
+            time: "4 دقائق",
+            title: "إنشاء حساب المدير العام (Superuser)",
+            desc: "أنشئ اسم المستخدم وكلمة المرور الخاصة بك للدخول إلى لوحة تحكم النظام.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء حساب مدير النظام",
+            cmd: "python manage.py createsuperuser"
+          },
+          {
+            id: "3.9",
+            time: "5 دقائق",
+            title: "تفعيل النماذج في لوحة الإدارة وعرضها في الصفحة",
+            desc: "اطلب من الوكيل إظهار الجداول في لوحة Admin وعرض البيانات المضافة تلقائياً في واجهة الموقع.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت ربط لوحة Admin بالواجهة الأمامية",
+            cmd: "سجّل ServiceItem و ContactRequest في main/admin.py بشكل منظم، واجعل الصفحة الرئيسية تعرض العناصر المفعّلة من قاعدة البيانات تلقائياً، واربط نموذج التواصل ليحفظ الطلبات في قاعدة البيانات."
+          },
+          {
+            id: "3.10",
+            time: "4 دقائق",
+            title: "تشغيل السيرفر المحلي وتجربة لوحة التحكم",
+            desc: "شغّل السيرفر وافتح الرابط /admin لإضافة أول عنصر ومشاهدته يظهر فوراً في موقعك!",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تشغيل السيرفر المحلي",
+            cmd: "python manage.py runserver"
+          }
+        ],
+        quiz: [
+          {
+            q: "ما وظيفة الأمرين makemigrations و migrate في Django؟",
+            options: [
+              "تغيير ألوان الموقع",
+              "تحويل نماذج البيانات (Models) إلى جداول حقيقية داخل قاعدة البيانات",
+              "رفع الصور على إنستغرام"
+            ],
+            answer: 1,
+            explanation: "ممتاز! makemigrations يجهّز خطة التغيير، و migrate ينفّذها فعلياً في قاعدة البيانات."
+          },
+          {
+            q: "كيف تدخل إلى لوحة التحكم الجاهزة في Django بعد تشغيل السيرفر المحلي؟",
+            options: [
+              "عبر إضافة /admin في نهاية رابط الموقع المحلي",
+              "عبر حذف ملف settings.py",
+              "عبر إغلاق المتصفح"
+            ],
+            answer: 0,
+            explanation: "صحيح! الرابط http://127.0.0.1:8000/admin يفتح لك لوحة الإدارة المتكاملة."
+          },
+          {
+            q: "لماذا ننشئ بيئة افتراضية (venv) لكل مشروع؟",
+            options: [
+              "لعزل مكتبات المشروع وحمايتها من التضارب مع المشاريع الأخرى على الجهاز",
+              "لتقليل سطوع الشاشة",
+              "لتحويل الموقع إلى ملف PDF"
+            ],
+            answer: 0,
+            explanation: "أحسنت! البيئة الافتراضية تحافظ على نظافة واستقرار حزم كل مشروع."
+          }
+        ]
+      },
+      {
+        id: 4,
+        badge: "المحطة 4",
+        title: "السحابة وحوكمة الوكيل الذكي",
+        subtitle: "ربط التخزين السحابي Cloudinary وتفعيل درع الحماية AGENT_RULES.md",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 4:",
+        analogyText: "عندما يرفع المستخدمون صوراً على موقعك بعد نشره، السيرفرات السحابية تمسح الملفات المؤقتة عند التحديث! لذلك نربط موقعك بـ Cloudinary (مستودع صور سحابي دائم)، ونفعّل قواعد الحوكمة والأمان (.env و AGENT_RULES.md) لحماية أسرار مشروعك.",
+        tasks: [
+          {
+            id: "4.1",
+            time: "5 دقائق",
+            title: "إنشاء حساب مجاني على منصة Cloudinary للوسائط",
+            desc: "سجّل في cloudinary.com واحصل على مفاتيح الربط الثلاثة (Cloud Name, API Key, API Secret).",
+            cmdType: "code",
+            cmdLabel: "🟢 البيانات المطلوبة من لوحة Cloudinary",
+            cmd: "انسخ من لوحة تحكم Cloudinary: CLOUD_NAME و API_KEY و API_SECRET"
+          },
+          {
+            id: "4.2",
+            time: "4 دقائق",
+            title: "تثبيت مكتبات Cloudinary وملف الأسرار python-dotenv",
+            desc: "نثبّت الأدوات التي تربط Django بالسحابة وتخفي كلمات المرور في ملف آمن.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تثبيت حزم السحابة والأمان",
+            cmd: "pip install cloudinary django-cloudinary-storage python-dotenv Pillow"
+          },
+          {
+            id: "4.3",
+            time: "5 دقائق",
+            title: "إنشاء الخزنة السرية (.env) وحمايتها في .gitignore",
+            desc: "نضع المفاتيح السرية في ملف .env ونمنع رفعه إلى GitHub حتى لا يراها أحد.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت تأمين المفاتيح السرية",
+            cmd: "أنشئ ملف .env لتخزين SECRET_KEY وبيانات Cloudinary، وأنشئ ملف .gitignore يتجاهل venv/ و .env و db.sqlite3 حتى لا تُرفع الأسرار إلى GitHub."
+          },
+          {
+            id: "4.4",
+            time: "5 دقائق",
+            title: "ربط حقل الصور في قاعدة البيانات بـ Cloudinary",
+            desc: "اجعل أي صورة تُرفع من لوحة التحكم تُحفظ تلقائياً في السحابة وتظهر بسرعة فائقة.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت تفعيل التخزين السحابي للصور",
+            cmd: "اضبط إعدادات Cloudinary في core/settings.py لقراءة المفاتيح من ملف .env، وأضف حقل صورة (ImageField) لنموذج ServiceItem ونفّذ الترحيل اللازم."
+          },
+          {
+            id: "4.5",
+            time: "4 دقائق",
+            title: "اختبار رفع صورة من لوحة التحكم والتأكد من رابطها السحابي",
+            desc: "ارفع صورة لأحد العناصر وتأكد أن رابطها يبدأ بـ res.cloudinary.com.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تشغيل السيرفر لاختبار رفع الصور",
+            cmd: "python manage.py makemigrations && python manage.py migrate && python manage.py runserver"
+          },
+          {
+            id: "4.6",
+            time: "5 دقائق",
+            title: "تحديث وتفعيل بنود AGENT_RULES.md للمرحلة المتقدمة",
+            desc: "أضف بنداً في AGENT_RULES.md يمنع الوكيل الذكي من لمس إعدادات Cloudinary أو ملف .env دون إذن صريح.",
+            cmdType: "code",
+            cmdLabel: "🟢 بند إضافي لحماية السحابة",
+            cmd: "## قاعدة حماية السحابة: يُمنع تعديل إعدادات Cloudinary أو ملف .env أو حذف حقول الصور الموجودة في models.py دون طلب صريح."
+          },
+          {
+            id: "4.7",
+            time: "4 دقائق",
+            title: "توليد ملف المتطلبات (requirements.txt) للسيرفر العالمي",
+            desc: "هذا الملف هو 'قائمة المشتريات' التي سيقرأها السيرفر لاحقاً ليثبّت نفس المكتبات تلقائياً.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 إنشاء ملف requirements.txt",
+            cmd: "pip freeze > requirements.txt"
+          },
+          {
+            id: "4.8",
+            time: "4 دقائق",
+            title: "حفظ التحديثات السحابية والأمنية في GitHub",
+            desc: "ارفع التحديثات مع التأكد أن ملف .env غير ظاهر في GitHub.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 رفع تحديثات المحطة 4 إلى GitHub",
+            cmd: "git add . && git commit -m \"feat: integrate Cloudinary storage and security rules\" && git push"
+          }
+        ],
+        quiz: [
+          {
+            q: "لماذا نستخدم خدمة سحابية مثل Cloudinary لحفظ صور الموقع؟",
+            options: [
+              "لأن السيرفرات السحابية تمسح الملفات المؤقتة عند إعادة التشغيل، بينما Cloudinary يحفظها بشكل دائم وسريع",
+              "لتحويل الصور إلى ملفات صوتية",
+              "لتقليل عدد الصفحات في الموقع"
+            ],
+            answer: 0,
+            explanation: "رائع! التخزين السحابي يضمن بقاء صور وملفات مشروعك بأمان دائم."
+          },
+          {
+            q: "ما وظيفة ملف .gitignore؟",
+            options: [
+              "حذف المشروع بالكامل",
+              "منع رفع الملفات الحساسة أو الضخمة (مثل .env و venv) إلى GitHub",
+              "تغيير لغة البرمجة"
+            ],
+            answer: 1,
+            explanation: "ممتاز! ملف .gitignore يحمي أسرارك ومفاتيحك السرية من الظهور للعامة."
+          },
+          {
+            q: "ما فائدة ملف requirements.txt؟",
+            options: [
+              "إخبار سيرفر الاستضافة بجميع حزم بايثون التي يحتاج تثبيتها لتشغيل مشروعك",
+              "كتابة السيرة الذاتية للمتدرب",
+              "تصميم شعار الموقع"
+            ],
+            answer: 0,
+            explanation: "دقيق! السيرفر السحابي يقرأ requirements.txt ليجهز بيئة التشغيل تلقائياً."
+          }
+        ]
+      },
+      {
+        id: 5,
+        badge: "المحطة 5",
+        title: "الإطلاق النهائي والإنتاج (Render)",
+        subtitle: "نقل نظامك الكامل إلى سيرفرات Render العالمية مع قاعدة بيانات PostgreSQL",
+        analogyTitle: "💡 التشبيه المبسط للمحطة 5:",
+        analogyText: "هذه هي لحظة الافتتاح الرسمي الكبير! سننقل مشروعك من جهازك إلى منصة Render السحابية، ونربطه بقاعدة بيانات إنتاجية قوية (PostgreSQL) وخادم سريع (Gunicorn + WhiteNoise)، ليصبح نظامك متاحاً 24 ساعة لأي مستخدم في العالم!",
+        tasks: [
+          {
+            id: "5.1",
+            time: "5 دقائق",
+            title: "تثبيت خادم الإنتاج Gunicorn وأداة الملفات الثابتة WhiteNoise",
+            desc: "نجهّز الأدوات الاحترافية التي تجعل Django يعمل بسرعة وأمان على السيرفرات العالمية.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 تثبيت حزم الإنتاج وتحديث requirements.txt",
+            cmd: "pip install gunicorn whitenoise dj-database-url psycopg2-binary && pip freeze > requirements.txt"
+          },
+          {
+            id: "5.2",
+            time: "5 دقائق",
+            title: "تجهيز إعدادات الإنتاج في settings.py بأمان",
+            desc: "اطلب من الوكيل ضبط DEBUG و ALLOWED_HOSTS و WhiteNoise وقاعدة البيانات السحابية تلقائياً.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت تجهيز إعدادات الإنتاج",
+            cmd: "التزاماً بملف AGENT_RULES.md، جهّز core/settings.py للإنتاج على Render بحيث يقرأ SECRET_KEY و DEBUG و DATABASE_URL من متغيرات البيئة، وفعّل WhiteNoise لخدمة الملفات الثابتة دون كسر التشغيل المحلي."
+          },
+          {
+            id: "5.3",
+            time: "4 دقائق",
+            title: "إنشاء ملف البناء التلقائي build.sh",
+            desc: "ملف صغير ينفّذ تثبيت المكتبات وتجميع التنسيقات وترحيل قاعدة البيانات تلقائياً عند كل نشر.",
+            cmdType: "prompt",
+            cmdLabel: "🟣 برومبت إنشاء ملف build.sh",
+            cmd: "أنشئ ملف build.sh في الجذر الرئيسي يحتوي على: pip install -r requirements.txt ثم python manage.py collectstatic --no-input ثم python manage.py migrate."
+          },
+          {
+            id: "5.4",
+            time: "4 دقائق",
+            title: "رفع نسخة جاهزية الإنتاج إلى GitHub",
+            desc: "ادفع جميع ملفات الإنتاج إلى مستودعك ليقرأها سيرفر Render.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 دفع نسخة الإنتاج إلى GitHub",
+            cmd: "git add . && git commit -m \"chore: configure production settings for Render\" && git push"
+          },
+          {
+            id: "5.5",
+            time: "5 دقائق",
+            title: "إنشاء حساب على Render وربطه بحساب GitHub",
+            desc: "توجه إلى render.com وسجّل الدخول بحساب GitHub لتظهر مستودعاتك تلقائياً.",
+            cmdType: "code",
+            cmdLabel: "🟢 خطوات الربط على Render",
+            cmd: "افتح https://render.com -> اضغط New + -> اختر Web Service -> اربط مستودع {{PROJECT}}."
+          },
+          {
+            id: "5.6",
+            time: "6 دقائق",
+            title: "إنشاء قاعدة بيانات PostgreSQL وإدخال متغيرات البيئة",
+            desc: "أنشئ قاعدة بيانات مجانية على Render وأضف متغيرات البيئة (SECRET_KEY, DATABASE_URL, بيانات Cloudinary).",
+            cmdType: "code",
+            cmdLabel: "🟢 إعدادات تشغيل Render",
+            cmd: "Build Command: ./build.sh | Start Command: gunicorn core.wsgi:application | Env Vars: SECRET_KEY, DATABASE_URL, CLOUD_NAME, API_KEY, API_SECRET"
+          },
+          {
+            id: "5.7",
+            time: "5 دقائق",
+            title: "إنشاء حساب مدير الإنتاج واختبار النظام الحي",
+            desc: "افتح الرابط النهائي لموقعك على Render، ادخل للوحة التحكم، وأضف بيانات حقيقية وتأكد من ظهورها.",
+            cmdType: "terminal",
+            cmdLabel: "🔵 أمر إنشاء المدير من Shell في Render",
+            cmd: "python manage.py createsuperuser"
+          },
+          {
+            id: "5.8",
+            time: "4 دقائق",
+            title: "توثيق رابط المشروع النهائي وتصدير شهادة الإنجاز",
+            desc: "ألف مبروك! أصبحت الآن قادراً على بناء وإطلاق أنظمة ويب متكاملة. صدّر تقرير إنجازك من أعلى الصفحة!",
+            cmdType: "code",
+            cmdLabel: "🟢 قائمة التحقق النهائية للإطلاق",
+            cmd: "1) الموقع يعمل برابط HTTPS عام 2) لوحة التحكم /admin تعمل 3) الصور تُرفع على Cloudinary بنجاح 4) ملف AGENT_RULES.md مفعّل."
+          }
+        ],
+        quiz: [
+          {
+            q: "ما دور أداة Gunicorn عند نشر مشروع Django على Render؟",
+            options: [
+              "خادم إنتاج قوي وسريع يستقبل طلبات الزوار الحقيقيين بكفاءة عالية",
+              "أداة لتغيير الخطوط العربية",
+              "برنامج لإنشاء قواعد البيانات يدوياً"
+            ],
+            answer: 0,
+            explanation: "ممتاز! runserver للتجربة على جهازك فقط، بينما Gunicorn هو خادم الإنتاج الفعلي."
+          },
+          {
+            q: "ما فائدة ملف build.sh في منصة Render؟",
+            options: [
+              "حذف قاعدة البيانات بعد كل زيارة",
+              "تنفيذ خطوات التثبيت وتجميع التنسيقات وترحيل الجداول تلقائياً عند كل تحديث",
+              "إيقاف الموقع مؤقتاً"
+            ],
+            answer: 1,
+            explanation: "صحيح! build.sh يؤتمت تجهيز المشروع على السيرفر في كل مرة ترفع فيها تحديثاً."
+          },
+          {
+            q: "كيف يمكنك إضافة ميزة جديدة لمشروعك مستقبلاً بعد إطلاقه؟",
+            options: [
+              "تطلبها من الوكيل الذكي مع الالتزام بـ AGENT_RULES.md، تختبرها محلياً، ثم ترفعها بـ git push ليحدّث Render الموقع تلقائياً",
+              "تعيد بناء المشروع من الصفر في كل مرة",
+              "لا يمكن تعديل الموقع بعد نشره"
+            ],
+            answer: 0,
+            explanation: "رائع جداً! هذا هو سر التطوير المستمر والآمن: عدّل محلياً بأمان -> اختبر -> git push -> تحديث تلقائي!"
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 3. STATE MANAGEMENT (LOCALSTORAGE)
+    // ==========================================
+    const STORAGE_KEY = "digital_academy_6stations_v2";
+    let state = {
+      traineeName: "",
+      projectSlug: "my_smart_platform",
+      activeStation: 0,
+      completedTasks: {},   // { "0.1": true, ... }
+      quizAnswers: {},      // { "0_0": 1, ... }
+      theme: "dark"
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+      document.getElementById("traineeName").value = state.traineeName || "";
+      document.getElementById("projectSlug").value = state.projectSlug || "my_smart_platform";
+      applyTheme(state.theme);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+      updateDashboardStats();
+    }
+
+    function saveProfile() {
+      state.traineeName = document.getElementById("traineeName").value.trim();
+      const rawSlug = document.getElementById("projectSlug").value.trim().replace(/\s+/g, "_");
+      state.projectSlug = rawSlug || "my_smart_platform";
+      saveState();
+      renderActiveStation();
+    }
+
+    function formatDynamicText(text) {
+      const slug = state.projectSlug || "my_smart_platform";
+      return text.replace(/\{\{PROJECT\}\}/g, slug);
+    }
+
+    // ==========================================
+    // 4. THEME TOGGLE
+    // ==========================================
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById("themeToggleBtn");
+      if (theme === "light") {
+        htmlEl.classList.remove("dark");
+        htmlEl.classList.add("light");
+        btn.textContent = "🌙 الوضع الليلي";
+      } else {
+        htmlEl.classList.remove("light");
+        htmlEl.classList.add("dark");
+        btn.textContent = "☀️ الوضع النهاري";
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(state.theme);
+      saveState();
+    }
+
+    // ==========================================
+    // 5. RENDERING STATIONS, TASKS & QUIZZES
+    // ==========================================
+    function renderTabs() {
+      const nav = document.getElementById("stationsTabs");
+      nav.innerHTML = STATIONS.map(st => {
+        const total = st.tasks.length;
+        const done = st.tasks.filter(t => state.completedTasks[t.id]).length;
+        const isActive = state.activeStation === st.id;
+        return `
+          <button class="station-tab ${isActive ? 'active' : ''}" onclick="selectStation(${st.id})">
+            <div class="station-tab-top">
+              <span class="station-num">${st.badge}</span>
+              <span class="station-count">${done}/${total} ${done === total ? '✅' : ''}</span>
+            </div>
+            <div class="station-tab-title">${st.title}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectStation(stationId) {
+      state.activeStation = stationId;
+      saveState();
+      renderTabs();
+      renderActiveStation();
+    }
+
+    function renderActiveStation() {
+      const st = STATIONS[state.activeStation];
+      const container = document.getElementById("stationContent");
+      const doneCount = st.tasks.filter(t => state.completedTasks[t.id]).length;
+
+      const tasksHtml = st.tasks.map(task => {
+        const isChecked = !!state.completedTasks[task.id];
+        const formattedCmd = formatDynamicText(task.cmd);
+        const btnClass = task.cmdType === "terminal" ? "copy-terminal" : (task.cmdType === "prompt" ? "copy-prompt" : "copy-code");
+        const contentClass = task.cmdType === "terminal" ? "ltr-code" : "rtl-prompt";
+
+        return `
+          <article class="task-card ${isChecked ? 'completed' : ''}" id="task-${task.id}">
+            <div class="task-top">
+              <label class="task-check-wrap">
+                <input type="checkbox" class="task-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTask('${task.id}')" />
+                <div>
+                  <div class="task-meta">
+                    <span class="task-id">مهمة ${task.id}</span>
+                    <span class="task-time">⏱️ ${task.time}</span>
+                    ${isChecked ? '<span style="color:#10b981; font-size:0.76rem; font-weight:800;">✓ مكتملة</span>' : ''}
+                  </div>
+                  <h3 class="task-title">${task.title}</h3>
+                </div>
+              </label>
+            </div>
+            <p class="task-desc">${task.desc}</p>
+            <div class="command-box">
+              <div class="command-header">
+                <span class="command-type-label">${task.cmdLabel}</span>
+                <button class="copy-btn ${btnClass}" onclick="copyTaskCommand('${task.id}')">نسخ سريع</button>
+              </div>
+              <div class="command-content ${contentClass}" id="cmd-text-${task.id}">${escapeHtml(formattedCmd)}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const quizHtml = st.quiz.map((qItem, qIdx) => {
+        const key = `${st.id}_${qIdx}`;
+        const userAns = state.quizAnswers[key];
+        const answered = userAns !== undefined;
+        const isCorrect = answered && userAns === qItem.answer;
+
+        const optsHtml = qItem.options.map((opt, oIdx) => {
+          let cls = "quiz-option";
+          if (answered) {
+            if (oIdx === qItem.answer) cls += " correct";
+            else if (oIdx === userAns) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="answerQuiz(${st.id}, ${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="quiz-question-card">
+            <div class="quiz-q-title">س${qIdx + 1}: ${qItem.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback ${answered ? 'show ' + (isCorrect ? 'ok' : 'err') : ''}">
+              ${answered ? (isCorrect ? '🎉 ' + qItem.explanation : '💡 إجابة غير دقيقة، راجع الخيار الصحيح باللون الأخضر: ' + qItem.explanation) : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const passedQuizCount = st.quiz.filter((q, idx) => state.quizAnswers[`${st.id}_${idx}`] === q.answer).length;
+
+      container.innerHTML = `
+        <div class="station-banner">
+          <div class="station-banner-grid">
+            <div>
+              <span class="station-num">${st.badge} من أصل 6 محطات</span>
+              <h2 style="font-size: 1.45rem; font-weight: 900; margin-top: 0.35rem;">${st.title}</h2>
+              <p style="font-size: 0.94rem; color: var(--text-secondary); margin-top: 0.25rem;">${st.subtitle}</p>
+              <div style="margin-top: 0.75rem; font-size: 0.85rem; font-weight: 800; color: var(--gold);">
+                📌 إنجازك في هذه المحطة: ${doneCount} من ${st.tasks.length} مهام تطبيقية
+              </div>
+            </div>
+            <div class="analogy-box">
+              <h4>${st.analogyTitle}</h4>
+              <p>${st.analogyText}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks-list">${tasksHtml}</div>
+
+        <div class="quiz-section">
+          <div class="quiz-header">
+            <div>
+              <h3 style="font-size: 1.15rem; font-weight: 900;">🎯 الاختبار القصير لتثبيت الفهم (${st.badge})</h3>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">اختبر استيعابك للمفاهيم الأساسية في هذه المحطة قبل الانتقال للمحطة التالية</p>
+            </div>
+            <span class="quiz-badge">النتيجة: ${passedQuizCount} / ${st.quiz.length} ${passedQuizCount === st.quiz.length ? '🏆 اجتزت الاختبار!' : ''}</span>
+          </div>
+          ${quizHtml}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            ${st.id > 0 ? `<button class="btn" onclick="selectStation(${st.id - 1})">→ المحطة السابقة</button>` : '<div></div>'}
+            ${st.id < STATIONS.length - 1 ? `<button class="btn btn-gold" onclick="selectStation(${st.id + 1})">الانتقال إلى ${STATIONS[st.id + 1].badge}: ${STATIONS[st.id + 1].title} ←</button>` : `<button class="btn btn-gold" onclick="exportProgressReport()">🏆 إصدار تقرير الإنجاز النهائي</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTask(taskId) {
+      if (state.completedTasks[taskId]) {
+        delete state.completedTasks[taskId];
+      } else {
+        state.completedTasks[taskId] = true;
+        showToast("أحسنت! تم تسجيل إنجاز المهمة ✓");
+      }
+      saveState();
+      renderTabs();
+      renderActiveStation();
+    }
+
+    function answerQuiz(stationId, qIdx, optIdx) {
+      state.quizAnswers[`${stationId}_${qIdx}`] = optIdx;
+      saveState();
+      renderActiveStation();
+    }
+
+    // ==========================================
+    // 6. DASHBOARD STATS & REPORT EXPORT
+    // ==========================================
+    function updateDashboardStats() {
+      const totalTasks = STATIONS.reduce((acc, s) => acc + s.tasks.length, 0); // 49
+      const doneTasks = Object.keys(state.completedTasks).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      let passedQuizzes = 0;
+      let completedStations = 0;
+
+      STATIONS.forEach(st => {
+        const allTasksDone = st.tasks.every(t => state.completedTasks[t.id]);
+        if (allTasksDone) completedStations++;
+        const allQuizCorrect = st.quiz.every((q, idx) => state.quizAnswers[`${st.id}_${idx}`] === q.answer);
+        if (allQuizCorrect) passedQuizzes++;
+      });
+
+      document.getElementById("overallPercent").textContent = `${pct}%`;
+      document.getElementById("overallProgressBar").style.width = `${pct}%`;
+      document.getElementById("tasksCompletedStat").textContent = `${doneTasks} / ${totalTasks}`;
+      document.getElementById("quizzesPassedStat").textContent = `${passedQuizzes} / 6`;
+      document.getElementById("stationsDoneStat").textContent = `${completedStations} / 6`;
+
+      let rank = "المستوى: مستكشف البداية 🌱";
+      if (pct >= 100) rank = "المستوى: مهندس إطلاق متكامل 🏆";
+      else if (pct >= 75) rank = "المستوى: مطور سحابي متقدم 🚀";
+      else if (pct >= 45) rank = "المستوى: بنّاء أنظمة Django ⚙️";
+      else if (pct >= 20) rank = "المستوى: مصمم واجهات منجز 🎨";
+      document.getElementById("rankBadge").textContent = rank;
+    }
+
+    function resetAllProgress() {
+      if (!confirm("هل أنت متأكد من رغبتك في تصفير عداد الإنجاز والاختبارات؟")) return;
+      state.completedTasks = {};
+      state.quizAnswers = {};
+      saveState();
+      renderTabs();
+      renderActiveStation();
+      showToast("تم تصفير التقدم بنجاح");
+    }
+
+    function exportProgressReport() {
+      const name = state.traineeName || "متدرب الأكاديمية";
+      const project = state.projectSlug || "my_smart_platform";
+      const totalTasks = STATIONS.reduce((acc, s) => acc + s.tasks.length, 0);
+      const doneTasks = Object.keys(state.completedTasks).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      let lines = [
+        "====================================================",
+        "تقرير إنجاز متدرب - أكاديمية «تدرّب مع مهدي» | من الفكرة إلى موقعك ومتجرك الأول",
+        "====================================================",
+        `اسم المتدرب: ${name}`,
+        `اسم المشروع: ${project}`,
+        `نسبة الإنجاز الكلية: ${pct}% (${doneTasks} من ${totalTasks} مهمة)`,
+        `تاريخ التقرير: ${new Date().toLocaleDateString('ar-SA')}`,
+        "----------------------------------------------------",
+        "تفاصيل المحطات:"
+      ];
+
+      STATIONS.forEach(st => {
+        const sDone = st.tasks.filter(t => state.completedTasks[t.id]).length;
+        const qDone = st.quiz.filter((q, idx) => state.quizAnswers[`${st.id}_${idx}`] === q.answer).length;
+        lines.push(`• ${st.badge} (${st.title}): المهام ${sDone}/${st.tasks.length} | الاختبار ${qDone}/${st.quiz.length}`);
+      });
+
+      lines.push("====================================================");
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `تقرير_انجاز_${name.replace(/\s+/g, "_")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل تقرير الإنجاز بنجاح! 📊");
+    }
+
+    // ==========================================
+    // 7. COPY & DOWNLOAD HELPERS
+    // ==========================================
+    function copyText(text, msg = "تم النسخ بنجاح! ✓") {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      });
+    }
+
+    function copyTaskCommand(taskId) {
+      const el = document.getElementById(`cmd-text-${taskId}`);
+      if (el) copyText(el.innerText, `تم نسخ أمر المهمة ${taskId} بنجاح! ✓`);
+    }
+
+    function copyAgentRules() {
+      copyText(AGENT_RULES_TEXT, "تم نسخ ملف AGENT_RULES.md كاملاً! ✓");
+    }
+
+    function downloadAgentRules() {
+      const blob = new Blob([AGENT_RULES_TEXT], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AGENT_RULES.md";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل ملف AGENT_RULES.md الجاهز! ⬇️");
+    }
+
+    // ==========================================
+    // 8. ARCHITECTURE LAB SIMULATION
+    // ==========================================
+    const ARCH_SCENARIOS = {
+      home: [
+        "1️⃣ المتصفح: الزائر يكتب رابط موقعك ويضغط Enter لطلب الصفحة الرئيسية.",
+        "2️⃣ urls.py (موظف الاستقبال): يستقبل الطلب ويوجهه إلى الدالة المسؤولة عن الصفحة الرئيسية.",
+        "3️⃣ views.py (المدير التنفيذي): يطلب قائمة الخدمات المفعّلة من مخزن البيانات.",
+        "4️⃣ models.py (مخزن البيانات): يجلب الخدمات المحفوظة من قاعدة البيانات ويرسلها للمدير.",
+        "5️⃣ templates (مصمم العرض): يرتب البيانات داخل تصميم HTML الأنيق ويعيد الصفحة جاهزة للمتصفح!"
+      ],
+      admin: [
+        "1️⃣ المتصفح: المشرف يدخل على /admin ويضغط 'حفظ' لإضافة منتج جديد.",
+        "2️⃣ urls.py: يوجّه الطلب إلى نظام إدارة Django Admin المحمي بصلاحيات المدير.",
+        "3️⃣ views.py: يتحقق من صحة البيانات المدخلة وصلاحيات المشرف.",
+        "4️⃣ models.py: يحفظ السجل الجديد في جدول قاعدة البيانات بأمان تام.",
+        "5️⃣ templates: يعرض رسالة 'تمت الإضافة بنجاح' ويُحدّث الصفحة للزوار تلقائياً!"
+      ],
+      cloud: [
+        "1️⃣ المتصفح: المستخدم يختار صورة من جهازه ويرسل النموذج.",
+        "2️⃣ urls.py: يستقبل الطلب ويمرره لوحدة معالجة الملفات والوسائط.",
+        "3️⃣ views.py: يرسل الصورة فوراً إلى حسابك في سحابة Cloudinary عبر المفاتيح الآمنة.",
+        "4️⃣ models.py: يحفظ رابط الصورة السحابي (URL) فقط في قاعدة البيانات لتبقى خفيفة وسريعة.",
+        "5️⃣ templates: يعرض الصورة للزوار من سحابة Cloudinary بسرعة فائقة!"
+      ]
+    };
+
+    let archTimer = null;
+    function runArchSimulation() {
+      if (archTimer) clearInterval(archTimer);
+      const scenarioKey = document.getElementById("archScenario").value;
+      const steps = ARCH_SCENARIOS[scenarioKey];
+      const nodes = document.querySelectorAll("#archFlowNodes .arch-node");
+      const expBox = document.getElementById("archStepExplanation");
+
+      let current = 0;
+      function highlight(idx) {
+        nodes.forEach((n, i) => n.classList.toggle("active-step", i === idx));
+        expBox.innerHTML = `<strong>المرحلة الحالية:</strong> ${steps[idx]}`;
+      }
+
+      highlight(0);
+      archTimer = setInterval(() => {
+        current++;
+        if (current >= steps.length) {
+          clearInterval(archTimer);
+          return;
+        }
+        highlight(current);
+      }, 1400);
+    }
+
+    // ==========================================
+    // 9. SOS ERROR ASSISTANT MODAL
+    // ==========================================
+    function openSosModal() {
+      updateSosPrompt();
+      document.getElementById("sosModal").classList.add("open");
+    }
+
+    function closeSosModal() {
+      document.getElementById("sosModal").classList.remove("open");
+    }
+
+    function updateSosPrompt() {
+      const cat = document.getElementById("sosCategory").value;
+      const err = document.getElementById("sosErrorText").value.trim() || "[الصق رسالة الخطأ هنا]";
+      const instructions = {
+        terminal: "اشرح سبب هذا الخطأ في الطرفية بلغة مبسطة، ثم أعطني الخطوة الجراحية لإصلاحه دون حذف أي ملف أو إعادة بناء المشروع.",
+        ui: "أعد العنصر أو التنسيق المتأثر في الواجهة الأمامية إلى شكله السليم دون المساس ببقية أقسام الصفحة أو تغيير الألوان المعتمدة.",
+        db: "افحص ملفات models.py و admin.py وخطوات الترحيل (migrations) وأصلح الخلل بأمان مع الحفاظ على البيانات الحالية.",
+        deploy: "راجع إعدادات الإنتاج (settings.py, requirements.txt, build.sh) وأصلح سبب تعثر النشر على Render دون كسر التشغيل المحلي."
+      };
+
+      const promptText = `التزاماً الصارم بملف AGENT_RULES.md في مشروع (${state.projectSlug || "my_smart_platform"}):\nواجهتني المشكلة التالية:\n"${err}"\n\nالمطلوب: ${instructions[cat]}`;
+      document.getElementById("sosGeneratedPrompt").textContent = promptText;
+    }
+
+    function copySosPrompt() {
+      const txt = document.getElementById("sosGeneratedPrompt").textContent;
+      copyText(txt, "تم نسخ أمر الإنقاذ الجراحي! ألصقه للوكيل الذكي الآن ✓");
+    }
+
+    // ==========================================
+    // 9.5 WHATSAPP INTEGRATION (966506653101)
+    // ==========================================
+    const WHATSAPP_NUMBER = "966506653101";
+    const WHATSAPP_WELCOME = "مرحباً بك في تدرّب مع مهدي";
+
+    function openWhatsApp(extraMessage = "") {
+      const fullText = extraMessage ? `${WHATSAPP_WELCOME}\n${extraMessage}` : WHATSAPP_WELCOME;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullText)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function sendProgressToWhatsApp() {
+      const name = state.traineeName || "متدرب في الأكاديمية";
+      const project = state.projectSlug || "my_smart_platform";
+      const totalTasks = STATIONS.reduce((acc, s) => acc + s.tasks.length, 0);
+      const doneTasks = Object.keys(state.completedTasks).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+      const currentSt = STATIONS[state.activeStation];
+
+      const summary = [
+        `👤 المتدرب: ${name}`,
+        `🚀 المشروع: ${project}`,
+        `📊 نسبة الإنجاز: ${pct}% (${doneTasks} من ${totalTasks} مهمة)`,
+        `📍 المحطة الحالية: ${currentSt.badge} - ${currentSt.title}`
+      ].join("\n");
+
+      openWhatsApp(summary);
+    }
+
+    function sendSosToWhatsApp() {
+      const catSelect = document.getElementById("sosCategory");
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const err = document.getElementById("sosErrorText").value.trim() || "أحتاج مساعدة تقنية في مشروعي";
+      const msg = [
+        `🚨 طلب مساعدة تقنية من الأكاديمية`,
+        `📂 التصنيف: ${catLabel}`,
+        `⚠️ تفاصيل المشكلة: ${err}`
+      ].join("\n");
+
+      openWhatsApp(msg);
+    }
+
+    // ==========================================
+    // 10. UTILS & INIT
+    // ==========================================
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Initialize
+    document.getElementById("agentRulesContent").textContent = AGENT_RULES_TEXT;
+    loadState();
+    renderTabs();
+    renderActiveStation();
+    updateDashboardStats();
+  </script>
+</body>
+</html>
